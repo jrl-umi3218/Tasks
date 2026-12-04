@@ -517,7 +517,7 @@ JointsSelector::JointsSelector(const std::vector<rbd::MultiBody> & mbs,
   for(const std::string & jName : selectedJointsName)
   {
     int index = mb.jointIndexByName(jName);
-    if(activeDofs.count(jName))
+    if(activeDofs.contains(jName))
     {
       auto pInDof = mb.jointPosInDof(index);
       for(const auto & jdof : activeDofs.at(jName))

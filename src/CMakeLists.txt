@@ -34,6 +34,11 @@ if(${eigen-lssol_FOUND})
 endif()
 
 add_library(Tasks SHARED ${SOURCES} ${HEADERS} ${PRIVATE_HEADERS})
+target_compile_features(Tasks PUBLIC cxx_std_20)
+target_compile_options(
+  Tasks
+  PUBLIC $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Werror=template-id-cdtor>
+)
 target_link_libraries(Tasks PUBLIC RBDyn::RBDyn sch-core::sch-core eigen-qld::eigen-qld)
 if(${eigen-lssol_FOUND})
   target_link_libraries(Tasks PUBLIC eigen-lssol::eigen-lssol)
@@ -49,8 +54,6 @@ set_target_properties(Tasks PROPERTIES COMPILE_FLAGS "-Dtasks_EXPORTS")
 set_target_properties(
   Tasks PROPERTIES SOVERSION ${PROJECT_VERSION_MAJOR} VERSION ${PROJECT_VERSION}
 )
-set_target_properties(Tasks PROPERTIES CXX_STANDARD 17)
-
 pkg_config_append_libs(Tasks)
 
 install(

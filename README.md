@@ -118,10 +118,10 @@ conan install Tasks/latest@multi-contact/stable
 To compile you need the following tools and libraries:
 
  * [Git]()
- * [CMake]() >= 2.8
+ * [CMake]() >= 3.22
  * [pkg-config]()
  * [doxygen]()
- * [g++]() >= 4.7 (for C++11 support)
+ * [g++]() with C++20 support
  * [Boost](http://www.boost.org/doc/libs/1_58_0/more/getting_started/unix-variants.html) >= 1.49
  * [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) >= 3.2
  * [SpaceVecAlg](https://github.com/jrl-umi3218/SpaceVecAlg)
@@ -129,6 +129,10 @@ To compile you need the following tools and libraries:
  * [eigen-qld](https://github.com/jrl-umi3218/eigen-qld)
  * eigen-lssol (Optional, if you have the LSSOL licence ask us this library)
  * [sch-core](https://github.com/jrl-umi3218/sch-core)
+
+Tasks requires a C++20-capable compiler and CMake 3.22 or newer. The exported
+CMake target propagates the C++20 requirement to consumers. Existing C++17
+consumers must enable C++20; public C++ and Python APIs are otherwise unchanged.
 
 For Python bindings:
  * [Cython](http://cython.org/) >= 0.2

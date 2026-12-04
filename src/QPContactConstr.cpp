@@ -48,7 +48,7 @@ bool ContactConstrCommon::removeDofContact(const ContactId & cId)
 { return dofContacts_.erase(cId) == 1; }
 
 bool ContactConstrCommon::hasDoFContact(const ContactId & id) const
-{ return dofContacts_.count(id); }
+{ return dofContacts_.contains(id); }
 
 const Eigen::MatrixXd & ContactConstrCommon::dofContact(const ContactId & contactId)
 { return dofContacts_[contactId]; }
@@ -64,7 +64,7 @@ std::set<ContactConstrCommon::ContactCommon> ContactConstrCommon::contactCommonI
   auto isValid = [this](const ContactId & contactId)
   {
     // if is virtualContacts we don't add it
-    return (virtualContacts_.find(contactId) == virtualContacts_.end());
+    return !virtualContacts_.contains(contactId);
   };
 
   for(const BilateralContact & c : data.allContacts())
