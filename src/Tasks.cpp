@@ -1096,7 +1096,7 @@ OrientationTrackingTask::OrientationTrackingTask(const rbd::MultiBody & mb,
   for(int i : jac_.jointsPath())
   {
     const rbd::Joint & curJoint = mb.joint(i);
-    if(trackingJointsIndex.find(i) == std::end(trackingJointsIndex))
+    if(!trackingJointsIndex.contains(i))
     {
       for(int j = 0; j < curJoint.dof(); ++j) { zeroJacIndex_.push_back(jacPos + j); }
     }
