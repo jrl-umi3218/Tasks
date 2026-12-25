@@ -52,10 +52,9 @@ jobs:
             - path: jbeder/yaml-cpp
               ref: yaml-cpp-0.9.0
         github: |
-          - path: jrl-umi3218/Eigen3ToPython
+          - path: Simple-Robotics/nanoeigenpy
           - path: jrl-umi3218/SpaceVecAlg
           - path: jrl-umi3218/sch-core
-            options: -DCMAKE_CXX_STANDARD=11
           - path: jrl-umi3218/eigen-qld
           - path: jrl-umi3218/sch-core-python
           - path: jrl-umi3218/RBDyn
